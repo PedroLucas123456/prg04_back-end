@@ -1,0 +1,35 @@
+{
+  "info": {
+    "name": "PRG04 - API Produtos",
+    "description": "Requests iniciais para testar apenas os endpoints GET, conforme o conteúdo estudado nesta etapa.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "produtoId",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET - Listar produtos",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/produtos"
+      }
+    },
+    {
+      "name": "GET - Buscar produto por ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/produtos/{{produtoId}}"
+      }
+    }
+  ]
+}
