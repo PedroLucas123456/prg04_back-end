@@ -1,0 +1,33 @@
+package br.com.ifba.usuario.entity;
+
+import br.com.ifba.infrastructure.entity.PersistenceEntity;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "usuario")
+public class Usuario extends PersistenceEntity {
+
+    private String nome;
+    private String email;
+
+    public Usuario() {
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+}

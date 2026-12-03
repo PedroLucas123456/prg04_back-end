@@ -1,11 +1,12 @@
-package br.com.ifba.prg04backend;
+package br.com.ifba;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class Prg04BackendApplication {
+public class Prg04apiApplication {
+
     public static void main(String[] args) {
-        SpringApplication.run(Prg04BackendApplication.class, args);
+        SpringApplication.run(Prg04apiApplication.class, args);
     }
 }
