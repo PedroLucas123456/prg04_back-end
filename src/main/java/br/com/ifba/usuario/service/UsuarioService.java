@@ -8,6 +8,7 @@ import br.com.ifba.usuario.dto.UsuarioPostRequestDto;
 import br.com.ifba.usuario.entity.Usuario;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -22,6 +23,7 @@ public class UsuarioService implements UsuarioIService {
 
     // GET - Listar todos
     @Override
+    @Transactional(readOnly = true)
     public List<UsuarioGetResponseDto> listarTodos() {
 
         return dao.findAll()
@@ -32,6 +34,7 @@ public class UsuarioService implements UsuarioIService {
 
     // GET - Buscar por ID
     @Override
+    @Transactional(readOnly = true)
     public UsuarioGetResponseDto buscarPorId(Long id) {
 
         Usuario usuario = dao.findById(id)
@@ -44,8 +47,9 @@ public class UsuarioService implements UsuarioIService {
         return ObjectMapperUtil.toGetResponseDto(usuario);
     }
 
-    // POST - Cadastrar
+    // POST - Cadastrar (escrita)
     @Override
+    @Transactional
     public UsuarioGetResponseDto cadastrar(UsuarioPostRequestDto dto) {
 
         Usuario usuario = ObjectMapperUtil.toEntity(dto);
@@ -55,8 +59,9 @@ public class UsuarioService implements UsuarioIService {
         return ObjectMapperUtil.toGetResponseDto(usuarioSalvo);
     }
 
-    // PUT - Atualizar
+    // PUT - Atualizar (escrita)
     @Override
+    @Transactional
     public UsuarioGetResponseDto atualizar(
             Long id,
             UsuarioPostRequestDto dto) {
@@ -75,8 +80,9 @@ public class UsuarioService implements UsuarioIService {
         return ObjectMapperUtil.toGetResponseDto(usuarioAtualizado);
     }
 
-    // DELETE - Excluir
+    // DELETE - Excluir (escrita)
     @Override
+    @Transactional
     public void excluir(Long id) {
 
         Usuario usuario = dao.findById(id)

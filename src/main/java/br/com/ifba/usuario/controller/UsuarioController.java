@@ -4,6 +4,8 @@ import br.com.ifba.usuario.dto.UsuarioGetResponseDto;
 import br.com.ifba.usuario.dto.UsuarioPostRequestDto;
 import br.com.ifba.usuario.service.UsuarioIService;
 
+import jakarta.validation.Valid;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -36,7 +38,7 @@ public class UsuarioController {
     // POST - Cadastrar
     @PostMapping
     public ResponseEntity<UsuarioGetResponseDto> cadastrar(
-            @RequestBody UsuarioPostRequestDto dto) {
+            @Valid @RequestBody UsuarioPostRequestDto dto) {
 
         UsuarioGetResponseDto usuario = service.cadastrar(dto);
 
@@ -47,7 +49,7 @@ public class UsuarioController {
     @PutMapping("/{id}")
     public ResponseEntity<UsuarioGetResponseDto> atualizar(
             @PathVariable Long id,
-            @RequestBody UsuarioPostRequestDto dto) {
+            @Valid @RequestBody UsuarioPostRequestDto dto) {
 
         UsuarioGetResponseDto usuario = service.atualizar(id, dto);
 

@@ -4,10 +4,12 @@ import jakarta.servlet.http.HttpServletRequest;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @RestControllerAdvice
 public class ApiExceptionHandler {
@@ -26,6 +28,33 @@ public class ApiExceptionHandler {
         );
 
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+    }
+
+    // Erros de validação de campos (Bean Validation)
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<ValidationErrorResponse> handleValidationException(
+            MethodArgumentNotValidException ex,
+            HttpServletRequest request) {
+
+        List<ValidationErrorResponse.CampoErro> campos = ex.getBindingResult()
+                .getFieldErrors()
+                .stream()
+                .map(fe -> new ValidationErrorResponse.CampoErro(
+                        fe.getField(),
+                        fe.getDefaultMessage()
+                ))
+                .toList();
+
+        ValidationErrorResponse error = new ValidationErrorResponse(
+                LocalDateTime.now(),
+                400,
+                "Bad Request",
+                "Erro de validação nos campos informados.",
+                request.getRequestURI(),
+                campos
+        );
+
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
     }
 
     @ExceptionHandler(Exception.class)
